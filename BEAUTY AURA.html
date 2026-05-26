@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BEAUTY AURA | لوحة إدارة العطور</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', 'Segoe UI', sans-serif; background: #faf6f0; color: #2b241c; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f0e4d8; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #c5803a; border-radius: 10px; }
+        .navbar {
+            background: linear-gradient(115deg, #1e1b17 0%, #2d2822 100%);
+            padding: 0.9rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-bottom: 2px solid #e4b582;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,245,225,0.12);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+        .logo-icon { font-size: 2rem; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2)); animation: sway 3s infinite ease-in-out; }
+        @keyframes sway { 0%,100%{ transform: rotate(-3deg); } 50%{ transform: rotate(3deg); } }
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE6C7, #e4b582);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-text p { font-size: 0.7rem; color: #e4b582; }
+        .nav-links { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+        .nav-links button, .nav-links a {
+            background: rgba(255,255,245,0.08);
+            border: none;
+            color: #FFF2E0;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-links button:hover, .nav-links a:hover { background: #e4b582; color: #1e1b17; transform: translateY(-2px); }
+        .cart-badge { position: relative; }
+        #cartCountMain {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #c95c1a;
+            color: white;
+            border-radius: 30px;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 1.8rem; }
+        .brands-section {
+            background: white;
+            border-radius: 65px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid #f3e6db;
+        }
+        .brands-title { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem; color: #2b241c; }
+        .brand-selector { display: flex; flex-wrap: wrap; gap: 0.6rem; max-height: 110px; overflow-y: auto; padding: 0.5rem; }
+        .brand-chip {
+            background: #f2ebe3;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            color: #4a3b2f;
+        }
+        .brand-chip.active, .brand-chip:hover { background: #c5803a; color: white; box-shadow: 0 5px 12px rgba(197,128,58,0.3); transform: scale(1.02); }
+        .section-badge {
+            background: linear-gradient(95deg, #2b241c, #3f3227);
+            color: #fbe9c3;
+            text-align: center;
+            padding: 0.7rem;
+            border-radius: 60px;
+            font-weight: 600;
+            margin: 1rem 0 1.5rem;
+        }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .product-card {
+            background: #ffffff;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.2,0.9,0.4,1.1);
+            cursor: pointer;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 24px 40px rgba(0,0,0,0.12); }
+        .product-img { background: linear-gradient(145deg, #faf1e6, #fff7ef); height: 220px; display: flex; align-items: center; justify-content: center; }
+        .product-img img { width: 55%; max-height: 160px; object-fit: contain; transition: 0.2s; }
+        .product-card:hover .product-img img { transform: scale(1.05);}
+        .product-info { padding: 1.2rem; }
+        .brand-name { font-weight: 800; color: #a16b3a; font-size: 0.8rem; letter-spacing: 0.5px; }
+        .product-name { font-size: 1.2rem; font-weight: 800; margin: 0.3rem 0; color: #2b241c; }
+        .price { font-weight: 800; color: #2a6e2f; font-size: 1.3rem; }
+        .badge-tag { display: inline-block; background: #d9a066; padding: 3px 12px; border-radius: 40px; font-size: 10px; font-weight: bold; color: white; margin-left: 6px; }
+        .btn-add {
+            background: linear-gradient(95deg, #2f2a24, #1f1b17);
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 10px;
+            border-radius: 50px;
+            margin-top: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-add:hover { background: #c5803a; transform: scale(0.98);}
+        .fav-btn {
+            background: transparent;
+            border: 1.5px solid #e4b582;
+            width: 100%;
+            padding: 8px;
+            border-radius: 50px;
+            margin-top: 8px;
+            font-weight: 600;
+            color: #b46f3a;
+            cursor: pointer;
+        }
+        .fav-btn:hover { background: #e4b582; color: white; }
+        .empty-state { text-align: center; padding: 80px 20px; background: white; border-radius: 45px; margin: 2rem 0; }
+        .empty-state i { font-size: 5rem; color: #c5803a; margin-bottom: 1rem; }
+        .empty-state h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .empty-state p { color: #6b5b4e; margin-bottom: 1.5rem; }
+        .empty-state button { background: #c5803a; color: white; border: none; padding: 12px 30px; border-radius: 50px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .show-more-container { text-align: center; margin: 2rem 0; }
+        .show-more-btn { background: #2b241c; color: #fbe9c3; padding: 0.9rem 2.5rem; border-radius: 60px; font-weight: 800; font-size: 1rem; border: none; cursor: pointer; transition: 0.2s; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .show-more-btn:hover { background: #c5803a; transform: translateY(-3px); }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -480px;
+            width: 440px;
+            height: 100vh;
+            background: #fffcf8;
+            box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+            z-index: 1500;
+            transition: 0.35s;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            border-radius: 0 35px 35px 0;
+        }
+        .cart-sidebar.open { left: 0; }
+        .delivery-option { background: #f7ede3; padding: 1rem; border-radius: 28px; margin: 1rem 0; }
+        .barcode-area { text-align: center; background: #f3e7dd; border-radius: 28px; padding: 1rem; margin: 1rem 0; }
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: #fffaf2;
+            max-width: 650px;
+            width: 90%;
+            border-radius: 55px;
+            padding: 2rem;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .close-modal { position: absolute; left: 20px; top: 20px; font-size: 28px; cursor: pointer; }
+        .admin-product-form { background: #2b241c; padding: 1.5rem; border-radius: 30px; margin-top: 1rem; color: white; }
+        .admin-product-form input, .admin-product-form select, .admin-product-form textarea { width: 100%; padding: 10px; margin: 8px 0; border-radius: 25px; border: none; font-family: 'Tajawal'; }
+        .admin-product-form button { background: #c5803a; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-top: 10px; margin-left: 8px; }
+        .admin-product-form hr { margin: 15px 0; border-color: #5a4a3a; }
+        footer { background: #1e1b17; color: #e4d5c4; text-align: center; padding: 1.8rem; margin-top: 3rem; border-top: 3px solid #e4b582; }
+        @media (max-width: 700px) { .cart-sidebar { width: 100%; left: -100%;} .navbar { flex-direction: column; text-align: center; } .brand-selector { max-height: 150px; } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area">
+        <div class="logo-icon">🧴✨</div>
+        <div class="logo-text">
+            <h1>BEAUTY AURA</h1>
+            <p>عطور أصلية • فاخرة</p>
+        </div>
+    </div>
+    <div class="nav-links">
+        <button id="homeNavBtn"><i class="fas fa-home"></i> الرئيسية</button>
+        <button id="testersNavBtn"><i class="fas fa-flask"></i> التيستر</button>
+        <button id="merchNavBtn"><i class="fas fa-gift"></i> البضاعه</button>
+        <button id="favNavBtn"><i class="fas fa-heart"></i> المفضلة</button>
+        <button id="cartNavBtn" class="cart-badge"><i class="fas fa-shopping-cart"></i> السلة <span id="cartCountMain">0</span></button>
+        <button id="loginNavBtn"><i class="fas fa-user"></i> دخول</button>
+        <button id="adminNavBtn"><i class="fas fa-key"></i> مدير</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="brands-section">
+        <div class="brands-title"><i class="fas fa-magic"></i> الماركات المتاحة</div>
+        <div id="brandSelectorContainer" class="brand-selector"></div>
+        <p style="font-size:12px; color:#a16b3a; margin-top:10px; text-align:center;">📌 ستظهر الماركات هنا بعد إضافة منتجات لها</p>
+    </div>
+    <div id="activeSectionLabel" class="section-badge">✨ مرحباً بك في BEAUTY AURA - أضف منتجاتك الآن</div>
+    <div id="productsGrid" class="products-grid"></div>
+    <div id="showMoreWrapper" class="show-more-container"></div>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="cart-sidebar">
+    <button id="closeCartSidebar" style="float:left; background:none; border:none; font-size:28px;">&times;</button>
+    <h2><i class="fas fa-bag-shopping"></i> سلة المشتريات</h2>
+    <div id="cartItemsList"></div>
+    <div class="delivery-option">
+        <label><input type="radio" name="deliveryMethod" value="pickup" checked> 📍 استلام من المتجر (مجاني)</label>
+        <label><input type="radio" name="deliveryMethod" value="jeddah"> 🚚 توصيل داخل جدة (45 ر.س)</label>
+        <label><input type="radio" name="deliveryMethod" value="outside"> 🚚 توصيل خارج جدة (15 ر.س)</label>
+    </div>
+    <div><strong>المجموع الفرعي: <span id="cartSubtotal">0</span> ر.س</strong></div>
+    <div><strong>رسوم التوصيل: <span id="cartDeliveryFeeSpan">0</span> ر.س</strong></div>
+    <div><strong style="font-size:1.2rem;">الإجمالي: <span id="cartTotalSpan">0</span> ر.س</strong></div>
+    <div class="barcode-area" id="barcodeQR"></div>
+    <button id="generateOrderBtn" style="background:#2c6e2f; width:100%; padding:12px; border-radius:40px; font-weight:bold;"><i class="fas fa-qrcode"></i> إنشاء باركود الدفع</button>
+    <p style="margin:15px 0; text-align:center;"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/966509459800">0509459800</a> واتساب & اتصال</p>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-content"><span class="close-modal" id="closeLoginX">&times;</span>
+        <h3><i class="fas fa-user-circle"></i> تسجيل الدخول</h3>
+        <input type="text" id="loginUsername" placeholder="اسم المستخدم" style="width:100%; padding:12px; margin:8px 0; border-radius:40px;">
+        <input type="password" id="loginPassword" placeholder="كلمة المرور" style="width:100%; padding:12px; margin:8px 0; border-radius:40px;">
+        <button id="confirmLoginBtn" style="background:#c5803a; color:white; padding:10px; width:100%; border-radius:40px;">دخول</button>
+        <p id="loginFeedback" style="color:#b95b1a;"></p>
+    </div>
+</div>
+
+<!-- Admin Modal -->
+<div id="adminModal" class="modal">
+    <div class="modal-content"><span class="close-modal" id="closeAdminX">&times;</span>
+        <h3>🔐 لوحة تحكم المدير</h3>
+        <input type="password" id="adminPasswordField" placeholder="كلمة مرور المدير" style="width:100%; padding:12px; border-radius:40px;">
+        <button id="verifyAdminBtn" style="margin-top:10px; background:#c5803a; padding:10px;">تأكيد</button>
+        <div id="adminPanelData"></div>
+    </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div id="detailModal" class="modal">
+    <div class="modal-content"><span class="close-modal" id="closeDetailX">&times;</span>
+        <div id="productDetailHTML"></div>
+        <button id="detailAddCartModal" class="btn-add">➕ أضف للسلة</button>
+    </div>
+</div>
+
+<footer>
+    <p>📞 0509459800 | توصيل فوري يومياً داخل جدة وخارجها | <strong>BEAUTY AURA</strong> - عالم العطور الفاخرة</p>
+</footer>
+
+<script>
+    // ============================================================
+    // ✅ ALL 70 BRANDS AS YOU REQUESTED - PRESERVED, NOT DELETED
+    // 🧹 ZERO PRODUCTS - COMPLETELY EMPTY STORE
+    // ============================================================
+    
+    const ALL_BRANDS = [
+        "Lancôme", "Burberry", "Gucci", "Jamboree", "Dior", "Valentino", "Versace",
+        "Cartier", "Roberto Cavalli", "Emporio Armani", "Giorgio Armani", "Yves Saint Laurent",
+        "Dolce & Gabbana", "Givenchy", "Herrera", "Guerlain", "Baker Pan", "Hermès",
+        "Lalique", "Mancera", "Mental", "Coach", "Elie Saab", "Joop!", "Hugo Boss",
+        "Boss", "Dunhill", "Calvin Klein", "Jaguar", "Bechar", "Bulgari", "Lacoste",
+        "Prairie", "Chopard", "Nina Ritchie", "Trussardi", "Jimmy Cho", "Aigner",
+        "Jess", "Narciso", "Mont Blanc", "Bentley", "Itsi Dupont", "Escada",
+        "Davy Dove", "Samiaki", "Mercedes", "Polo", "Armand Bassi", "Rochaz",
+        "Diesel", "Kenzo", "Aramis", "Victor Rolf", "Demarli", "Prada",
+        "Chanel", "Tom Ford", "Chloe", "Jossie Cotter", "Yen", "Azzaro",
+        "Frank Oliver", "Estee Lauder", "Cashrel", "Maysoun Alhambra",
+        "Al-Rasasi", "Angelina", "Intefinito", "Latifa"
+    ];
+    
+    // 🧹 EMPTY products array - NO products at all
+    let allPerfumes = [];
+    let idCounter = 1;
+    let currentUser = null;
+    let userStore = {};
+    let cart = [];
+    let favorites = [];
+    let currentSection = "all";
+    let currentBrand = null;
+    let selectedDelivery = "pickup";
+    let visibleCount = 12;
+    let activeBrands = [];
+    
+    // ============================================================
+    // PRODUCT MANAGEMENT FUNCTIONS
+    // ============================================================
+    
+    function addProduct(brand, name, price, imageUrl, isTester = false, isMerch = false, description = "", characteristics = "") {
+        if (!brand || !name || !price) {
+            alert("❌ الرجاء إدخال الماركة والاسم والسعر");
+            return false;
+        }
+        
+        allPerfumes.push({
+            id: idCounter++,
+            brand: brand,
+            name: name,
+            price: parseInt(price),
+            image: imageUrl || getDefaultImage(),
+            history: description || `عطر ${name} من ${brand}، عطر فاخر يدوم طويلاً.`,
+            characteristics: characteristics || `مقدمة: زعفران، برغموت | قلب: ورد، ياسمين | قاعدة: خشب الصندل، فانيليا.`,
+            tester: isTester,
+            merchandise: isMerch
+        });
+        
+        if (!activeBrands.includes(brand)) {
+            activeBrands.push(brand);
+            activeBrands.sort();
+        }
+        
+        saveProductsToLocal();
+        buildBrandChips();
+        renderProducts(true);
+        return true;
+    }
+    
+    function editProduct(productId, newName, newPrice, newImage, newDescription, newCharacteristics) {
+        let product = allPerfumes.find(p => p.id === productId);
+        if(product) {
+            if(newName) product.name = newName;
+            if(newPrice) product.price = parseInt(newPrice);
+            if(newImage) product.image = newImage;
+            if(newDescription) product.history = newDescription;
+            if(newCharacteristics) product.characteristics = newCharacteristics;
+            renderProducts(true);
+            saveProductsToLocal();
+            return true;
+        }
+        return false;
+    }
+    
+    function deleteProduct(productId) {
+        allPerfumes = allPerfumes.filter(p => p.id !== productId);
+        let remainingBrands = [...new Set(allPerfumes.map(p => p.brand))];
+        activeBrands = remainingBrands.sort();
+        saveProductsToLocal();
+        buildBrandChips();
+        renderProducts(true);
+    }
+    
+    function getDefaultImage() {
+        const defaultImages = [
+            "https://cdn-icons-png.flaticon.com/512/2681/2681314.png",
+            "https://cdn-icons-png.flaticon.com/512/3649/3649903.png",
+            "https://cdn-icons-png.flaticon.com/512/916/916217.png",
+            "https://cdn-icons-png.flaticon.com/512/3004/3004442.png"
+        ];
+        return defaultImages[Math.floor(Math.random() * defaultImages.length)];
+    }
+    
+    function saveProductsToLocal() {
+        localStorage.setItem("BeautyAuraProducts", JSON.stringify(allPerfumes));
+        localStorage.setItem("BeautyAuraActiveBrands", JSON.stringify(activeBrands));
+        localStorage.setItem("BeautyAuraIdCounter", idCounter);
+    }
+    
+    function loadProductsFromLocal() {
+        let saved = localStorage.getItem("BeautyAuraProducts");
+        let savedBrands = localStorage.getItem("BeautyAuraActiveBrands");
+        let savedIdCounter = localStorage.getItem("BeautyAuraIdCounter");
+        
+        if(saved && JSON.parse(saved).length > 0) {
+            allPerfumes = JSON.parse(saved);
+            idCounter = savedIdCounter ? parseInt(savedIdCounter) : Math.max(...allPerfumes.map(p => p.id), 0) + 1;
+        } else {
+            allPerfumes = [];
+            idCounter = 1;
+        }
+        
+        if(savedBrands && JSON.parse(savedBrands).length > 0) {
+            activeBrands = JSON.parse(savedBrands);
+        } else {
+            activeBrands = [];
+        }
+        
+        console.log(`📦 تم تحميل ${allPerfumes.length} منتج`);
+        if(allPerfumes.length === 0) {
+            console.log("✨ المتجر فارغ تماماً - أضف منتجاتك من لوحة المدير");
+            console.log(`📋 عدد الماركات المتاحة للإضافة: ${ALL_BRANDS.length} ماركة`);
+        }
+    }
+    
+    function clearAllProducts() {
+        if(confirm("⚠️ تحذير: سيتم حذف جميع المنتجات نهائياً! هل أنت متأكد؟")) {
+            allPerfumes = [];
+            activeBrands = [];
+            idCounter = 1;
+            saveProductsToLocal();
+            buildBrandChips();
+            renderProducts(true);
+            alert("✅ تم حذف جميع المنتجات");
+        }
+    }
+    
+    // ============================================================
+    // UI FUNCTIONS
+    // ============================================================
+    
+    function saveUserData() {
+        if(currentUser) {
+            userStore[currentUser] = { cart: cart, favorites: favorites };
+            localStorage.setItem("BeautyAuraData", JSON.stringify(userStore));
+        }
+    }
+    
+    function loadUserFromStorage(username) {
+        let raw = localStorage.getItem("BeautyAuraData");
+        if(raw) userStore = JSON.parse(raw);
+        if(username && userStore[username]) {
+            cart = userStore[username].cart || [];
+            favorites = userStore[username].favorites || [];
+        } else { 
+            cart = []; 
+            favorites = []; 
+        }
+        updateCartUI();
+        renderProducts(true);
+    }
+    
+    function updateCartUI() {
+        let subtotal = cart.reduce((s, it) => s + (it.price * it.qty), 0);
+        let delivery = selectedDelivery === "jeddah" ? 45 : (selectedDelivery === "outside" ? 15 : 0);
+        document.getElementById("cartSubtotal").innerText = subtotal;
+        document.getElementById("cartDeliveryFeeSpan").innerText = delivery;
+        document.getElementById("cartTotalSpan").innerText = subtotal + delivery;
+        let totalItems = cart.reduce((a,b)=> a + b.qty,0);
+        document.getElementById("cartCountMain").innerText = totalItems;
+        renderCartHTML();
+        generatePaymentBarcode();
+        saveUserData();
+    }
+    
+    function renderCartHTML() {
+        let container = document.getElementById("cartItemsList");
+        if(!container) return;
+        if(cart.length === 0) { container.innerHTML = "<p>السلة فارغة 💔</p>"; return; }
+        container.innerHTML = cart.map(item => `
+            <div style="border-bottom:1px solid #e7d8cb; margin-bottom:10px; padding-bottom:8px;">
+                <strong>${item.name}</strong><br> ${item.price} ر.س × ${item.qty}
+                <button class="removeCartItem" data-id="${item.id}" style="float:left; background:#c95c1a; border:none; color:white; border-radius:20px; padding:2px 12px;">حذف</button>
+            </div>
+        `).join("");
+        document.querySelectorAll(".removeCartItem").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                let id = parseInt(btn.dataset.id);
+                let existing = cart.find(i => i.id === id);
+                if(existing) { if(existing.qty > 1) existing.qty--; else cart = cart.filter(i => i.id !== id); }
+                updateCartUI();
+            });
+        });
+    }
+    
+    function generatePaymentBarcode() {
+        let totalSpan = document.getElementById("cartTotalSpan").innerText;
+        let totalNum = parseInt(totalSpan) || 0;
+        let qrDiv = document.getElementById("barcodeQR");
+        if(!qrDiv) return;
+        qrDiv.innerHTML = "";
+        if(totalNum > 0) {
+            let msg = `BEAUTY AURA | ${totalNum} SAR | Delivery:${selectedDelivery} | Tel:0509459800`;
+            new QRCode(qrDiv, { text: msg, width: 150, height: 150, colorDark: "#2b241c" });
+            qrDiv.innerHTML += `<p style="margin-top:5px;">📱 إجمالي ${totalNum} ر.س</p>`;
+        } else { qrDiv.innerHTML = "<p>➕ أضف منتجات لإنشاء الباركود</p>"; }
+    }
+    
+    function getFilteredProducts() {
+        let filtered = [...allPerfumes];
+        if(currentSection === "testers") filtered = filtered.filter(p => p.tester === true);
+        else if(currentSection === "goods") filtered = filtered.filter(p => p.goods === true);
+        if(currentBrand) filtered = filtered.filter(p => p.brand === currentBrand);
+        return filtered;
+    }
+    
+    function renderProducts(resetPagination = true) {
+        if(resetPagination) visibleCount = 12;
+        let filtered = getFilteredProducts();
+        let displayed = filtered.slice(0, visibleCount);
+        let container = document.getElementById("productsGrid");
+        
+        if(allPerfumes.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-box-open"></i>
+                    <h3>✨ لا توجد منتجات بعد</h3>
+                    <p>قم بإضافة منتجاتك من خلال لوحة تحكم المدير</p>
+                    <button onclick="document.getElementById('adminNavBtn').click()">
+                        <i class="fas fa-plus-circle"></i> إضافة منتج جديد
+                    </button>
+                    <p style="margin-top:20px; font-size:14px; color:#a16b3a;">
+                        <i class="fas fa-info-circle"></i> كلمة مرور المدير: <strong>aura2025</strong>
+                    </p>
+                </div>
+            `;
+            document.getElementById("showMoreWrapper").innerHTML = "";
+            return;
+        }
+        
+        if(displayed.length === 0) { 
+            container.innerHTML = "<div style='text-align:center; padding:50px;'>لا توجد عطور في هذا التصنيف</div>"; 
+        } else {
+            container.innerHTML = displayed.map(p => `
+                <div class="product-card" data-pid="${p.id}">
+                    <div class="product-img"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2681/2681314.png'"></div>
+                    <div class="product-info">
+                        <div class="brand-name">🏷️ ${p.brand}</div>
+                        <div class="product-name">${p.name}</div>
+                        <div class="price">${p.price} ر.س</div>
+                        ${p.tester ? '<span class="badge-tag">🧪 Tester</span>' : ''}
+                        ${p.merchandise ? '<span class="badge-tag" style="background:#a87542;">🎁 goods</span>' : ''}
+                        <button class="btn-add addCartQuick" data-id="${p.id}"><i class="fas fa-cart-plus"></i> إضافة</button>
+                        <button class="fav-btn favQuickBtn" data-id="${p.id}"><i class="fa${favorites.includes(p.id) ? 's' : 'r'} fa-heart"></i> ${favorites.includes(p.id) ? 'مفضلة ✓' : 'أضف للمفضلة'}</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+        
+        attachProductEvents();
+        
+        let showMoreWrap = document.getElementById("showMoreWrapper");
+        if(filtered.length > visibleCount) {
+            showMoreWrap.innerHTML = `<button id="showMoreBtn" class="show-more-btn"><i class="fas fa-arrow-down"></i> عرض المزيد (${visibleCount}/${filtered.length})</button>`;
+            document.getElementById("showMoreBtn")?.addEventListener("click", () => {
+                visibleCount += 12;
+                renderProducts(false);
+            });
+        } else { showMoreWrap.innerHTML = ""; }
+        
+        let sectionLabel = currentSection === "all" ? `✨ جميع العطور (${allPerfumes.length} منتج)` : (currentSection === "testers" ? "🧪 قسم التيستر" : "🛍️ البضاعه");
+        if(currentBrand) sectionLabel += ` | ${currentBrand}`;
+        document.getElementById("activeSectionLabel").innerHTML = sectionLabel;
+    }
+    
+    function attachProductEvents() {
+        document.querySelectorAll(".product-card").forEach(card => {
+            card.addEventListener("click", (e) => {
+                if(e.target.classList.contains("addCartQuick") || e.target.classList.contains("favQuickBtn")) return;
+                let pid = parseInt(card.dataset.pid);
+                showProductDetail(pid);
+            });
+        });
+        document.querySelectorAll(".addCartQuick").forEach(btn => {
+            btn.addEventListener("click", (e) => { e.stopPropagation(); let id = parseInt(btn.dataset.id); addToCartById(id); });
+        });
+        document.querySelectorAll(".favQuickBtn").forEach(btn => {
+            btn.addEventListener("click", (e) => { e.stopPropagation(); let id = parseInt(btn.dataset.id); toggleFavorite(id); });
+        });
+    }
+    
+    function addToCartById(id) {
+        let perfume = allPerfumes.find(p => p.id === id);
+        if(perfume) {
+            let existing = cart.find(i => i.id === id);
+            if(existing) existing.qty++;
+            else cart.push({id: perfume.id, name: perfume.name, brand: perfume.brand, price: perfume.price, qty:1});
+            updateCartUI();
+        }
+    }
+    
+    function toggleFavorite(id) {
+        if(!currentUser) { alert("يرجى تسجيل الدخول أولاً"); return; }
+        if(favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+        else favorites.push(id);
+        renderProducts(false);
+        saveUserData();
+    }
+    
+    function showProductDetail(id) {
+        let p = allPerfumes.find(x => x.id === id);
+        if(!p) return;
+        let html = `<div style="text-align:center;"><img src="${p.image}" style="max-width:140px; border-radius:30px;" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2681/2681314.png'"></div>
+        <h2>${p.name}</h2><h4>${p.brand}</h4><p><strong>السعر:</strong> ${p.price} ر.س</p>
+        <p><strong>الخصائص:</strong> ${p.characteristics}</p><p><strong>التاريخ:</strong> ${p.history}</p>
+        <p><strong>النوع:</strong> ${p.tester ? "تيستر" : "أصلي"} | ${p.merchandise ? "عرض ميرش" : "عادي"}</p>`;
+        document.getElementById("productDetailHTML").innerHTML = html;
+        document.getElementById("detailAddCartModal").onclick = () => { addToCartById(p.id); document.getElementById("detailModal").style.display = "none"; };
+        document.getElementById("detailModal").style.display = "flex";
+    }
+    
+    function buildBrandChips() {
+        let container = document.getElementById("brandSelectorContainer");
+        if(activeBrands.length === 0) {
+            container.innerHTML = `<button class="brand-chip" data-brand="all">🌟 الكل</button>
+                                   <div style="color:#a16b3a; padding:8px; font-size:13px;">📦 أضف منتجات لتظهر الماركات هنا</div>`;
+        } else {
+            container.innerHTML = `<button class="brand-chip" data-brand="all">🌟 الكل (${allPerfumes.length})</button>`;
+            activeBrands.forEach(b => {
+                let count = allPerfumes.filter(p => p.brand === b).length;
+                container.innerHTML += `<button class="brand-chip" data-brand="${b}">${b} (${count})</button>`;
+            });
+        }
+        
+        document.querySelectorAll(".brand-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                let val = chip.dataset.brand;
+                if(val === "all") currentBrand = null;
+                else currentBrand = val;
+                renderProducts(true);
+                document.querySelectorAll(".brand-chip").forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+            });
+        });
+    }
+    
+    function showAdminAccess(pwd) {
+        let panelDiv = document.getElementById("adminPanelData");
+        if(pwd === "aura2025") {
+            panelDiv.innerHTML = `
+                <div class="admin-product-form">
+                    <h4><i class="fas fa-edit"></i> إدارة المنتجات</h4>
+                    <p><strong>عدد المنتجات الحالية:</strong> ${allPerfumes.length}</p>
+                    <p><strong>الماركات المتاحة للإضافة:</strong> ${ALL_BRANDS.length} ماركة</p>
+                    <hr>
+                    
+                    <h5>➕ إضافة منتج جديد</h5>
+                    <select id="newProductBrand" style="width:100%; padding:10px; border-radius:25px;">
+                        <option value="">-- اختر ماركة --</option>
+                        ${ALL_BRANDS.map(b => `<option value="${b}">${b}</option>`).join('')}
+                    </select>
+                    <input type="text" id="newProductName" placeholder="اسم المنتج * (مثال: Sauvage)">
+                    <input type="number" id="newProductPrice" placeholder="السعر * (ريال)">
+                    <input type="text" id="newProductImage" placeholder="رابط الصورة (اتركه فارغاً لصورة افتراضية)">
+                    <textarea id="newProductDesc" rows="2" placeholder="وصف المنتج (اختياري)"></textarea>
+                    <textarea id="newProductChar" rows="2" placeholder="خصائص المنتج (اختياري)"></textarea>
+                    <label style="display: inline-block; margin-left:15px;">
+                        <input type="checkbox" id="newProductTester"> Tester (تيستر)
+                    </label>
+                    <label style="display: inline-block;">
+                        <input type="checkbox" id="newProductMerch"> goods (بضاعه)  
+                    </label>
+                    <br>
+                    <button id="addProductBtn" style="background:#2c6e2f;">➕ إضافة المنتج</button>
+                    
+                    <hr>
+                    <h5>✏️ تعديل أو حذف منتج</h5>
+                    <select id="editProductSelect" style="width:100%; padding:8px; border-radius:25px;">
+                        <option value="">-- اختر منتجاً --</option>
+                        ${allPerfumes.map(p => `<option value="${p.id}">${p.name} (${p.brand}) - ${p.price} ر.س</option>`).join('')}
+                    </select>
+                    <input type="text" id="editProductName" placeholder="الاسم الجديد">
+                    <input type="number" id="editProductPrice" placeholder="السعر الجديد">
+                    <input type="text" id="editProductImage" placeholder="رابط الصورة الجديد">
+                    <textarea id="editProductDesc" rows="2" placeholder="وصف جديد"></textarea>
+                    <textarea id="editProductChar" rows="2" placeholder="خصائص جديدة"></textarea>
+                    <button id="updateProductBtn" style="background:#c5803a;">تحديث المنتج</button>
+                    <button id="deleteProductBtn" style="background:#c95c1a;">🗑️ حذف المنتج</button>
+                    
+                    <hr>
+                    <h5>📊 أدوات إضافية</h5>
+                    <button id="exportDataBtn" style="background:#6c5ce7;">📥 تصدير البيانات (Console)</button>
+                    <button id="clearAllProductsBtn" style="background:#d63031;" onclick="clearAllProducts()">⚠️ حذف جميع المنتجات</button>
+                </div>
+            `;
+            
+            document.getElementById("addProductBtn")?.addEventListener("click", () => {
+                let brand = document.getElementById("newProductBrand").value;
+                let name = document.getElementById("newProductName").value;
+                let price = document.getElementById("newProductPrice").value;
+                let image = document.getElementById("newProductImage").value;
+                let desc = document.getElementById("newProductDesc").value;
+                let chars = document.getElementById("newProductChar").value;
+                let isTester = document.getElementById("newProductTester")?.checked;
+                let isMerch = document.getElementById("newProductMerch")?.checked;
+                
+                if(brand && name && price) {
+                    addProduct(brand, name, price, image, isTester, isMerch, desc, chars);
+                    alert("✅ تم إضافة المنتج بنجاح!");
+                    showAdminAccess("aura2025");
+                } else {
+                    alert("❌ الرجاء اختيار الماركة وإدخال الاسم والسعر");
+                }
+            });
+            
+            document.getElementById("updateProductBtn")?.addEventListener("click", () => {
+                let id = parseInt(document.getElementById("editProductSelect").value);
+                let newName = document.getElementById("editProductName").value;
+                let newPrice = document.getElementById("editProductPrice").value;
+                let newImage = document.getElementById("editProductImage").value;
+                let newDesc = document.getElementById("editProductDesc").value;
+                let newChars = document.getElementById("editProductChar").value;
+                if(id) {
+                    editProduct(id, newName, newPrice, newImage, newDesc, newChars);
+                    alert("✅ تم تحديث المنتج!");
+                    showAdminAccess("aura2025");
+                } else {
+                    alert("❌ اختر منتجاً أولاً");
+                }
+            });
+            
+            document.getElementById("deleteProductBtn")?.addEventListener("click", () => {
+                let id = parseInt(document.getElementById("editProductSelect").value);
+                if(id && confirm("⚠️ هل أنت متأكد من حذف هذا المنتج؟")) {
+                    deleteProduct(id);
+                    alert("✅ تم حذف المنتج!");
+                    showAdminAccess("aura2025");
+                } else {
+                    alert("❌ اختر منتجاً أولاً");
+                }
+            });
+            
+            document.getElementById("exportDataBtn")?.addEventListener("click", () => {
+                console.log("📦 جميع المنتجات:", allPerfumes);
+                console.log("📦 الماركات النشطة:", activeBrands);
+                console.log("📋 قائمة جميع الماركات:", ALL_BRANDS);
+                alert("تم تصدير البيانات إلى وحدة التحكم (F12 → Console)");
+            });
+        } else {
+            panelDiv.innerHTML = "<p style='color:#ffa559; padding:20px;'><i class='fas fa-lock'></i> ❌ كلمة مرور خاطئة<br><br>كلمة المرور الصحيحة: <strong style='background:#2b241c; padding:5px 10px; border-radius:20px;'>aura2025</strong></p>";
+        }
+    }
+    
+    // Event Listeners
+    document.getElementById("homeNavBtn").onclick = () => { currentSection = "all"; currentBrand = null; renderProducts(true); };
+    document.getElementById("testersNavBtn").onclick = () => { currentSection = "testers"; currentBrand = null; renderProducts(true); };
+    document.getElementById("merchNavBtn").onclick = () => { currentSection = "merch"; currentBrand = null; renderProducts(true); };
+    document.getElementById("favNavBtn").onclick = () => { 
+        if(!currentUser) alert("تسجيل دخول أولاً"); 
+        else { 
+            let favs = allPerfumes.filter(p => favorites.includes(p.id)); 
+            let container = document.getElementById("productsGrid");
+            if(favs.length === 0) container.innerHTML = "<div style='text-align:center; padding:50px;'><i class='fas fa-heart-broken'></i><p>لا توجد منتجات في المفضلة</p></div>";
+            else {
+                container.innerHTML = favs.map(p => `<div class="product-card"><div class="product-img"><img src="${p.image}"></div><div class="product-info"><div class="product-name">${p.name}</div><div class="price">${p.price} ر.س</div></div></div>`).join("");
+            }
+        } 
+    };
+    document.getElementById("cartNavBtn").onclick = () => document.getElementById("cartSidebar").classList.add("open");
+    document.getElementById("closeCartSidebar").onclick = () => document.getElementById("cartSidebar").classList.remove("open");
+    document.getElementById("loginNavBtn").onclick = () => document.getElementById("loginModal").style.display = "flex";
+    document.getElementById("adminNavBtn").onclick = () => document.getElementById("adminModal").style.display = "flex";
+    document.getElementById("closeLoginX").onclick = () => document.getElementById("loginModal").style.display = "none";
+    document.getElementById("closeAdminX").onclick = () => document.getElementById("adminModal").style.display = "none";
+    document.getElementById("closeDetailX").onclick = () => document.getElementById("detailModal").style.display = "none";
+    document.getElementById("confirmLoginBtn").onclick = () => {
+        let user = document.getElementById("loginUsername").value.trim();
+        if(!user) { document.getElementById("loginFeedback").innerText = "أدخل اسم المستخدم"; return; }
+        currentUser = user;
+        loadUserFromStorage(currentUser);
+        document.getElementById("loginModal").style.display = "none";
+        renderProducts(true);
+        alert(`أهلاً بك ${user}`);
+    };
+    document.getElementById("verifyAdminBtn").onclick = () => { let p = document.getElementById("adminPasswordField").value; showAdminAccess(p); };
+    document.querySelectorAll("input[name='deliveryMethod']").forEach(r => r.addEventListener("change",(e)=>{ selectedDelivery = e.target.value; updateCartUI(); }));
+    document.getElementById("generateOrderBtn").onclick = () => { if(cart.length===0) alert("أضف منتجات أولاً"); else alert(`✅ تم إنشاء طلبك! الإجمالي: ${document.getElementById("cartTotalSpan").innerText} ر.س`); generatePaymentBarcode(); };
+    
+    // Initialize - EMPTY STORE
+    loadProductsFromLocal();
+    buildBrandChips();
+    renderProducts(true);
+    updateCartUI();
+    
+    let stored = localStorage.getItem("BeautyAuraData");
+    if(stored) userStore = JSON.parse(stored);
+    currentUser = null;
+    
+    console.log("✨ BEAUTY AURA - المتجر فارغ تماماً");
+    console.log(`📦 عدد المنتجات: ${allPerfumes.length}`);
+    console.log(`📋 عدد الماركات المتاحة للإضافة: ${ALL_BRANDS.length} ماركة`);
+    if(allPerfumes.length === 0) {
+        console.log("🔐 أضف منتجاتك من لوحة المدير (كلمة المرور: aura2025)");
+    }
+</script>
+</body>
+</html>
